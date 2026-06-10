@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planotisk — návrhy landing page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hanken Grotesk',sans-serif;background:#F4F4F1;color:#16181D;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 72px}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#D8382B}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em;line-height:1.05;margin-top:10px}
+  p.lead{font-size:17px;color:#5b5e63;margin-top:14px;max-width:60ch;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+  .card{display:block;background:#fff;border:1px solid #E2E2DC;text-decoration:none;color:inherit;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(22,24,29,.28)}
+  .thumb{height:200px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E2E2DC;position:relative;overflow:hidden}
+  .ta{background:#FAF5ED}
+  .tb{background:#fff;background-image:linear-gradient(rgba(22,24,29,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,24,29,.05) 1px,transparent 1px);background-size:22px 22px}
+  .big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;letter-spacing:-.02em;line-height:1}
+  .big .r{color:#D8382B}
+  .body{padding:22px 24px 26px}
+  .body h2{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+  .body p{font-size:14.5px;color:#5b5e63;margin-top:6px;line-height:1.55}
+  .go{margin-top:16px;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px;color:#D8382B}
+  .tag{display:inline-block;background:#16181D;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;position:absolute;top:14px;left:14px}
+  .note{margin-top:44px;border-top:1px solid #E2E2DC;padding-top:22px;font-size:13.5px;color:#6B6E73;line-height:1.7;max-width:70ch}
+  .note b{color:#16181D}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="mono">Planotisk · Brno &amp; Praha</p>
+    <h1>Dva návrhy nové landing page</h1>
+
+    <div class="grid">
+      <a class="card" href="Planotisk - Varianta A.html">
+        <div class="thumb ta">
+          <span class="tag">Varianta A</span>
+          <div class="big">Hotový<br><span class="r">na počkání.</span></div>
+        </div>
+        <div class="body">
+          <h2>A · Teplá &amp; lidská</h2>
+          <p>Paper pozadí, měkké karty, výrazná typografie Bricolage Grotesque. Přátelský, přístupný tón pro širokou veřejnost i firmy.</p>
+          <span class="go">Otevřít variantu A →</span>
+        </div>
+      </a>
+
+      <a class="card" href="Planotisk - Varianta B.html">
+        <div class="thumb tb">
+          <span class="tag">Varianta B</span>
+          <div class="big">Velkoformát<br><span class="r">na počkání.</span></div>
+        </div>
+        <div class="body">
+          <h2>B · Architektonická</h2>
+          <p>Blueprint mřížka, ostré linky, mono detaily a „výkresová" estetika. Technický, přesný dojem mířený na architekty a projektanty.</p>
+          <span class="go">Otevřít variantu B →</span>
+        </div>
+      </a>
+    </div>
+
+    <p class="note">
+      <b>Pozor — k ověření:</b> ceny (od 2,90 / 7 / 12 Kč) a otevírací doba (Po–Pá 7:00–19:00, So–Ne 8:00–18:00) jsou zatím orientační — uváděl(a) jsi „7–10", což jsem vyložil jako 7–19; klidně mi pošli přesné hodnoty a doplním je. Fotky jsou zatím prázdné rámečky (lze do nich přetáhnout obrázek). Vše je statické, bez backendu — připravené pro Vercel; přepínač CZ/EN i SEO (meta, Open Graph, JSON‑LD pro obě pobočky) jsou hotové.
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planotisk — Tisk a kopírování na počkání | Brno & Praha</title>
+<meta name="description" content="Kopírovací a tiskové centrum Planotisk v Brně a Praze. Velkoformátové výkresy, mapy a plakáty do šíře 1050 mm, barevný i černobílý tisk ze souboru, skenování, vazba. Pošlete e-mailem, tiskneme na počkání. ČB už od 2,90 Kč/A4.">
+<meta name="keywords" content="tisk Brno, kopírování Brno, tisk Praha, velkoformátový tisk, technické výkresy, plotr, plt dwg dwf, skenování, kroužková vazba, laminování, vizitky, planotisk">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.planotisk.cz/">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="Planotisk — Tisk a kopírování na počkání | Brno & Praha">
+<meta property="og:description" content="Velkoformátové výkresy, mapy a plakáty, barevný i ČB tisk ze souboru, skenování a vazba. Pošlete e-mailem, tiskneme hned. Dvě pobočky: Brno a Praha.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://www.planotisk.cz/">
+<link rel="alternate" hreflang="cs" href="https://www.planotisk.cz/">
+<link rel="alternate" hreflang="en" href="https://www.planotisk.cz/?lang=en">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#FAF5ED',
+          card:  '#FFFFFF',
+          ink:   '#211E1A',
+          muted: '#6F6A62',
+          line:  '#E7DFD3',
+          brand: { DEFAULT: '#D83A2C', 600: '#C32B1E', 700: '#9F2014' },
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'sans-serif'],
+          sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'sans-serif'],
+        },
+        boxShadow: {
+          soft: '0 1px 2px rgba(33,30,26,.04), 0 12px 32px -12px rgba(33,30,26,.16)',
+          lift: '0 2px 4px rgba(33,30,26,.05), 0 24px 48px -16px rgba(33,30,26,.22)',
+        },
+      }
+    }
+  }
+</script>
+<script src="image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Hanken Grotesk', sans-serif; background: #FAF5ED; color: #211E1A; -webkit-font-smoothing: antialiased; }
+  .font-display { font-family: 'Bricolage Grotesque', sans-serif; }
+  ::selection { background: #D83A2C; color: #fff; }
+  /* paper-grain hero */
+  .paper-dots {
+    background-image: radial-gradient(rgba(33,30,26,.05) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  @keyframes revealUp { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
+  [data-reveal] { opacity: 1; } /* visible base — content never depends on JS/IO */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { opacity: 0; animation: revealUp .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  }
+  @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto;} }
+  .lang-en [data-en]:not([data-keep]) { } /* handled by JS */
+  image-slot { --is-bg:#F1E9DB; --is-fg:#A99E8C; border:1px dashed #D8CCB8; border-radius:14px; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-50 bg-paper/85 backdrop-blur-md border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 h-[68px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <span class="grid place-items-center h-9 w-9 rounded-lg bg-brand text-white font-display font-extrabold text-lg leading-none shadow-soft">P</span>
+      <span class="font-display font-extrabold tracking-tight text-[19px]">Planotisk</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-ink/80">
+      <a href="#sluzby" class="hover:text-brand transition-colors" data-en="Services">Služby</a>
+      <a href="#cenik" class="hover:text-brand transition-colors" data-en="Pricing">Ceník</a>
+      <a href="#architekti" class="hover:text-brand transition-colors" data-en="For architects">Pro architekty</a>
+      <a href="#pobocky" class="hover:text-brand transition-colors" data-en="Branches">Pobočky</a>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <div class="hidden sm:flex items-center rounded-full border border-line bg-card p-0.5 text-[13px] font-semibold">
+        <button data-lang-btn="cs" class="px-2.5 py-1 rounded-full transition-colors">CZ</button>
+        <button data-lang-btn="en" class="px-2.5 py-1 rounded-full transition-colors">EN</button>
+      </div>
+      <a href="#kontakt" class="inline-flex items-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-4 py-2 text-[14px] font-semibold shadow-soft transition-colors" data-en="Send a request">
+        Poslat poptávku
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden paper-dots">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center">
+    <div data-reveal>
+      <span class="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/5 text-brand-700 px-3.5 py-1.5 text-[13px] font-semibold">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand animate-pulse"></span>
+        <span data-en="Copy &amp; print centre · Brno &amp; Prague">Kopírovací a tiskové centrum · Brno &amp; Praha</span>
+      </span>
+      <h1 class="font-display font-extrabold tracking-tight text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.02] mt-5">
+        <span data-en="Your print.">Váš tisk.</span><br>
+        <span class="text-brand" data-en="Done while you wait.">Hotový na&nbsp;počkání.</span>
+      </h1>
+      <p class="mt-5 text-[18px] sm:text-[19px] leading-relaxed text-ink/75 max-w-xl" data-en="Large-format drawings, maps and posters up to 1050 mm wide, plus everyday colour and B&amp;W printing. Bring it in or e-mail the file — we print right away. Two branches: Brno and Prague.">
+        Velkoformátové výkresy, mapy a plakáty do šíře 1050 mm, i běžný barevný a černobílý tisk. Přinesete, nebo pošlete soubor e-mailem — tiskneme hned. Dvě pobočky: Brno a Praha.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#kontakt" class="inline-flex items-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-6 py-3.5 text-[16px] font-semibold shadow-lift transition-colors" data-en="E-mail your file">
+          Poslat soubor e-mailem
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#pobocky" class="inline-flex items-center gap-2 rounded-full border border-line bg-card hover:border-ink/30 px-6 py-3.5 text-[16px] font-semibold transition-colors" data-en="Hours &amp; branches">
+          Otevírací doba &amp; pobočky
+        </a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-5 max-w-lg">
+        <div>
+          <dt class="font-display font-extrabold text-[26px] text-ink leading-none">1050<span class="text-brand">mm</span></dt>
+          <dd class="text-[13px] text-muted mt-1.5" data-en="max print width">max. šíře tisku</dd>
+        </div>
+        <div>
+          <dt class="font-display font-extrabold text-[26px] text-ink leading-none">2,90<span class="text-brand">Kč</span></dt>
+          <dd class="text-[13px] text-muted mt-1.5" data-en="B&amp;W from / A4">ČB od / A4</dd>
+        </div>
+        <div>
+          <dt class="font-display font-extrabold text-[26px] text-ink leading-none">2<span class="text-brand">×</span></dt>
+          <dd class="text-[13px] text-muted mt-1.5" data-en="branches Brno · Prague">pobočky Brno · Praha</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- hero graphic: stacked plotter sheets -->
+    <div class="relative h-[360px] sm:h-[440px]" data-reveal>
+      <div class="absolute inset-0">
+        <div class="absolute right-2 top-8 w-[78%] h-[84%] rotate-[7deg] rounded-2xl bg-white border border-line shadow-soft"></div>
+        <div class="absolute right-6 top-4 w-[78%] h-[84%] rotate-[3deg] rounded-2xl bg-white border border-line shadow-soft"></div>
+        <div class="absolute right-3 top-2 w-[80%] h-[86%] -rotate-[2deg] rounded-2xl bg-white border border-line shadow-lift overflow-hidden">
+          <!-- blueprint-ish drawing -->
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="gridA" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" fill="none" stroke="#EBE3D6" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="360" fill="#fff"/>
+            <rect width="400" height="360" fill="url(#gridA)"/>
+            <rect x="34" y="34" width="250" height="170" fill="none" stroke="#211E1A" stroke-width="2"/>
+            <path d="M34 120h250M150 34v170" stroke="#211E1A" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <circle cx="150" cy="120" r="40" fill="none" stroke="#D83A2C" stroke-width="2.4"/>
+            <path d="M34 240h250" stroke="#211E1A" stroke-width="1"/>
+            <path d="M34 258h180M34 274h140M34 290h210" stroke="#C9BFAE" stroke-width="6" stroke-linecap="round"/>
+            <text x="300" y="48" font-family="monospace" font-size="11" fill="#9F2014">A1 · 1:50</text>
+          </svg>
+        </div>
+        <!-- red plotter bar -->
+        <div class="absolute -left-2 top-1/2 -translate-y-1/2 h-[78%] w-3 rounded-full bg-brand shadow-lift"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="border-y border-line bg-card">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-7 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 text-brand shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span>
+      <div>
+        <p class="font-semibold text-[15px]" data-en="While you wait">Na počkání</p>
+        <p class="text-[13px] text-muted leading-snug" data-en="Most jobs printed on the spot">Většinu zakázek vytiskneme hned</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 text-brand shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="11" rx="2"/><path d="M16 9h3l3 3v5h-6M5 17.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0M16 17.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/></svg></span>
+      <div>
+        <p class="font-semibold text-[15px]" data-en="Free delivery">Doprava zdarma</p>
+        <p class="text-[13px] text-muted leading-snug" data-en="Pickup &amp; delivery by arrangement">Odvoz i dovoz po dohodě</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 text-brand shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M21 7v6M21 7h-6"/></svg></span>
+      <div>
+        <p class="font-semibold text-[15px]" data-en="Loyalty perks">Výhody pro stálé</p>
+        <p class="text-[13px] text-muted leading-snug" data-en="Better prices for regulars">Lepší ceny pro stálé zákazníky</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 text-brand shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div>
+        <p class="font-semibold text-[15px]" data-en="Free finishing">Kompletace zdarma</p>
+        <p class="text-[13px] text-muted leading-snug" data-en="Stamping, cutting &amp; folding included">Razítkování, stříhání i skládání</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLUŽBY ============ -->
+<section id="sluzby" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28">
+  <div class="max-w-2xl" data-reveal>
+    <p class="text-brand font-semibold tracking-wide uppercase text-[13px]" data-en="What we do">Co umíme</p>
+    <h2 class="font-display font-extrabold tracking-tight text-[clamp(2rem,4vw,3rem)] leading-[1.05] mt-2" data-en="Everything a drawing, document or photo needs">Vše, co váš výkres, dokument i fotka potřebují</h2>
+    <p class="mt-4 text-[17px] text-ink/70 leading-relaxed" data-en="From a single A4 copy to a wide-format technical drawing — under one roof, on the spot.">Od jedné kopie A4 po velkoformátový technický výkres — pod jednou střechou a na počkání.</p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- card 1: featured -->
+    <article data-reveal class="md:col-span-2 lg:col-span-1 lg:row-span-2 rounded-2xl bg-ink text-paper p-7 shadow-lift flex flex-col">
+      <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand text-white px-3 py-1 text-[12px] font-bold uppercase tracking-wide" data-en="Specialty">Specialita</span>
+      <h3 class="font-display font-extrabold text-[26px] mt-4 leading-tight" data-en="Large-format &amp; technical drawings">Velkoformát &amp; technické výkresy</h3>
+      <p class="mt-3 text-paper/75 leading-relaxed text-[15px]" data-en="B&amp;W up to 900 mm, colour up to 1050 mm wide. Drawings, maps, posters and presentations from your files — or direct copies from originals.">
+        ČB do šíře 900 mm, barevně do 1050 mm. Výkresy, mapy, plakáty i prezentace ze souboru — nebo přímé kopie z předloh.
+      </p>
+      <ul class="mt-5 space-y-2 text-[14px] text-paper/85">
+        <li class="flex gap-2"><span class="text-brand font-bold">›</span><span data-en="Formats: PLT, PRN, DWG, DWF, PDF, TIFF, JPG, EPS">Formáty: PLT, PRN, DWG, DWF, PDF, TIFF, JPG, EPS</span></li>
+        <li class="flex gap-2"><span class="text-brand font-bold">›</span><span data-en="On many materials, up to 250 g">Na různé materiály, až 250 g</span></li>
+        <li class="flex gap-2"><span class="text-brand font-bold">›</span><span data-en="From transparent &amp; opaque originals">Z průhledných i neprůhledných předloh</span></li>
+      </ul>
+      <a href="#kontakt" class="mt-auto pt-6 inline-flex items-center gap-2 text-brand font-semibold text-[15px] hover:gap-3 transition-all" data-en="Send a drawing →">Poslat výkres →</a>
+    </article>
+
+    <!-- card 2 -->
+    <article data-reveal class="rounded-2xl bg-card border border-line p-6 shadow-soft">
+      <div class="h-10 w-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg></div>
+      <h3 class="font-display font-bold text-[19px] mt-4" data-en="Colour &amp; B&amp;W printing">Barevný a ČB tisk</h3>
+      <p class="mt-2 text-[14.5px] text-ink/70 leading-relaxed" data-en="From your file up to A3+, true colours, on a wide range of papers and materials.">Ze souboru do A3+, věrné barvy, na širokou škálu papírů a materiálů.</p>
+    </article>
+
+    <!-- card 3 -->
+    <article data-reveal class="rounded-2xl bg-card border border-line p-6 shadow-soft">
+      <div class="h-10 w-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 11h18M7 18v3M17 18v3"/></svg></div>
+      <h3 class="font-display font-bold text-[19px] mt-4" data-en="Scanning">Skenování</h3>
+      <p class="mt-2 text-[14.5px] text-ink/70 leading-relaxed" data-en="B&amp;W and colour up to 900 mm wide, up to 600 dpi, saved as TIFF or PDF.">ČB i barevně do šíře 900 mm, až 600 dpi, do TIFF nebo PDF.</p>
+    </article>
+
+    <!-- card 4 -->
+    <article data-reveal class="rounded-2xl bg-card border border-line p-6 shadow-soft">
+      <div class="h-10 w-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div>
+      <h3 class="font-display font-bold text-[19px] mt-4" data-en="Binding &amp; laminating">Vazba &amp; laminování</h3>
+      <p class="mt-2 text-[14.5px] text-ink/70 leading-relaxed" data-en="Ring binding up to 500 sheets, hot laminating up to A3.">Kroužková vazba do 500 listů, laminování za tepla do A3.</p>
+    </article>
+
+    <!-- card 5 -->
+    <article data-reveal class="rounded-2xl bg-card border border-line p-6 shadow-soft">
+      <div class="h-10 w-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+      <h3 class="font-display font-bold text-[19px] mt-4" data-en="Business cards, flyers, catalogues">Vizitky, letáky, katalogy</h3>
+      <p class="mt-2 text-[14.5px] text-ink/70 leading-relaxed" data-en="Complete production of calendars and brochures, too.">Kompletní výroba kalendářů a brožur.</p>
+    </article>
+
+    <!-- card 6 -->
+    <article data-reveal class="rounded-2xl bg-card border border-line p-6 shadow-soft">
+      <div class="h-10 w-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3 class="font-display font-bold text-[19px] mt-4" data-en="Stamps, photo &amp; engraving">Razítka, foto &amp; gravír</h3>
+      <p class="mt-2 text-[14.5px] text-ink/70 leading-relaxed" data-en="Trodat &amp; Colop stamps, photo calendars &amp; gifts, engraving in plastic, metal, glass and wood.">Razítka Trodat a Colop, fotokalendáře a fotodárky, gravírování plastu, kovu, skla i dřeva.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CENÍK ============ -->
+<section id="cenik" class="bg-card border-y border-line">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-24">
+    <div class="grid lg:grid-cols-[1fr_1.2fr] gap-12 items-center">
+      <div data-reveal>
+        <p class="text-brand font-semibold tracking-wide uppercase text-[13px]" data-en="Pricing">Ceník</p>
+        <h2 class="font-display font-extrabold tracking-tight text-[clamp(2rem,4vw,3rem)] leading-[1.05] mt-2" data-en="Fair prices, no surprises">Férové ceny, žádná překvapení</h2>
+        <p class="mt-4 text-[16.5px] text-ink/70 leading-relaxed" data-en="A few key prices below. Finishing — stamping, cutting and folding of drawings — is always free. We'll quote bigger jobs exactly to your spec.">
+          Pár klíčových cen níže. Kompletace — razítkování, stříhání a skládání výkresů — je vždy zdarma. Větší zakázky nacení­me přesně na míru.
+        </p>
+        <p class="mt-4 text-[13px] text-muted" data-en="Prices are indicative incl. selected formats. Ask us for a full price list.">Ceny jsou orientační. Kompletní ceník vám rádi pošleme.</p>
+      </div>
+      <div data-reveal class="grid sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-line p-6 bg-paper">
+          <p class="text-[13px] font-semibold text-muted uppercase tracking-wide" data-en="B&amp;W large-format">ČB velkoformát</p>
+          <p class="font-display font-extrabold text-[40px] leading-none mt-3">od&nbsp;2,90<span class="text-brand text-[22px] align-top"> Kč</span></p>
+          <p class="text-[14px] text-ink/60 mt-1.5" data-en="per A4 · up to 900 mm wide">za A4 · do šíře 900 mm</p>
+        </div>
+        <div class="rounded-2xl border border-line p-6 bg-paper">
+          <p class="text-[13px] font-semibold text-muted uppercase tracking-wide" data-en="Colour large-format">Barevný velkoformát</p>
+          <p class="font-display font-extrabold text-[40px] leading-none mt-3">od&nbsp;7<span class="text-brand text-[22px] align-top"> Kč</span></p>
+          <p class="text-[14px] text-ink/60 mt-1.5" data-en="per A4 · up to 1050 mm wide">za A4 · do šíře 1050 mm</p>
+        </div>
+        <div class="rounded-2xl border border-line p-6 bg-paper">
+          <p class="text-[13px] font-semibold text-muted uppercase tracking-wide" data-en="Colour from file A4 / A3+">Barevně ze souboru A4 / A3+</p>
+          <p class="font-display font-extrabold text-[40px] leading-none mt-3">od&nbsp;12<span class="text-brand text-[22px] align-top"> Kč</span></p>
+          <p class="text-[14px] text-ink/60 mt-1.5" data-en="per A4 · materials up to 250 g">za A4 · materiály až 250 g</p>
+        </div>
+        <div class="rounded-2xl border border-brand/30 bg-brand/5 p-6 flex flex-col justify-center">
+          <p class="font-display font-bold text-[18px] text-brand-700 leading-snug" data-en="Finishing of orders">Kompletace zakázek</p>
+          <p class="font-display font-extrabold text-[28px] text-brand leading-none mt-2" data-en="free">zdarma</p>
+          <p class="text-[13px] text-ink/60 mt-1.5" data-en="stamping · cutting · folding">razítkování · stříhání · skládání</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRO ARCHITEKTY ============ -->
+<section id="architekti" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28">
+  <div class="rounded-3xl bg-ink text-paper overflow-hidden shadow-lift">
+    <div class="grid lg:grid-cols-2">
+      <div class="p-8 sm:p-12" data-reveal>
+        <p class="text-brand font-semibold tracking-wide uppercase text-[13px]" data-en="For architects &amp; engineers">Pro architekty &amp; projektanty</p>
+        <h2 class="font-display font-extrabold tracking-tight text-[clamp(1.9rem,3.5vw,2.8rem)] leading-[1.06] mt-2" data-en="Send a drawing, pick it up printed">Pošlete výkres, vyzvednete vytištěný</h2>
+        <p class="mt-4 text-paper/75 leading-relaxed text-[16px]" data-en="We're built for technical work — the right machines, the right formats, and finishing the way you need it.">
+          Jsme zařízení na technickou práci — správné stroje, správné formáty a kompletace přesně podle vás.
+        </p>
+        <ul class="mt-7 space-y-3.5">
+          <li class="flex gap-3"><span class="text-brand mt-0.5 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[15.5px]" data-en="TDS400 — B&amp;W to 900 mm · TCS400 &amp; CS5090 — colour to 1050 mm">TDS400 — ČB do 900 mm · TCS400 a CS5090 — barevně do 1050 mm</span></li>
+          <li class="flex gap-3"><span class="text-brand mt-0.5 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[15.5px]" data-en="Plotter drivers PLT, PRN — plus DWG, DWF by arrangement">Plotrové ovladače PLT, PRN — po dohodě i DWG, DWF</span></li>
+          <li class="flex gap-3"><span class="text-brand mt-0.5 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[15.5px]" data-en="Folding, stamping &amp; collating of drawings — free">Skládání, razítkování a kompletace výkresů — zdarma</span></li>
+          <li class="flex gap-3"><span class="text-brand mt-0.5 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[15.5px]" data-en="Pickup &amp; delivery by arrangement — free">Odvoz a dovoz po dohodě — zdarma</span></li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-2.5">
+          <span class="rounded-md bg-white/10 px-3 py-1.5 text-[13px] font-mono">.plt</span>
+          <span class="rounded-md bg-white/10 px-3 py-1.5 text-[13px] font-mono">.prn</span>
+          <span class="rounded-md bg-white/10 px-3 py-1.5 text-[13px] font-mono">.dwg</span>
+          <span class="rounded-md bg-white/10 px-3 py-1.5 text-[13px] font-mono">.dwf</span>
+          <span class="rounded-md bg-white/10 px-3 py-1.5 text-[13px] font-mono">.pdf</span>
+          <span class="rounded-md bg-white/10 px-3 py-1.5 text-[13px] font-mono">.tiff</span>
+        </div>
+      </div>
+      <div class="relative min-h-[300px] bg-[#191613] p-3" data-reveal>
+        <image-slot id="planotisk-archfoto" style="position:absolute;inset:12px;width:auto;height:auto;" shape="rounded" radius="18" placeholder="Foto: provozovna / plotr (doplníte)"></image-slot>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POBOČKY ============ -->
+<section id="pobocky" class="bg-card border-y border-line">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-24">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-brand font-semibold tracking-wide uppercase text-[13px]" data-en="Branches &amp; hours">Pobočky &amp; otevírací doba</p>
+      <h2 class="font-display font-extrabold tracking-tight text-[clamp(2rem,4vw,3rem)] leading-[1.05] mt-2" data-en="Find us in Brno and Prague">Najdete nás v Brně a v Praze</h2>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-6">
+      <!-- BRNO -->
+      <article data-reveal class="rounded-2xl border border-line bg-paper p-7 sm:p-8 shadow-soft">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-display font-extrabold text-[28px]">Brno</h3>
+          <span class="rounded-full bg-ink text-paper px-3 py-1 text-[12px] font-bold uppercase tracking-wide" data-en="Head office">Centrála</span>
+        </div>
+        <p class="mt-1.5 text-[16px] text-ink/70" data-en="Veveří · Kounicova 273/17">Veveří · Kounicova 273/17</p>
+        <a href="mailto:kounicova@planotisk.cz?subject=Poptávka%20tisku%20-%20Brno" class="group mt-5 flex items-center gap-3 rounded-xl bg-brand/8 border border-brand/20 px-4 py-3.5 hover:bg-brand/12 transition-colors">
+          <span class="text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+          <span class="font-semibold text-[17px] text-brand-700 group-hover:text-brand-600 break-words">kounicova@planotisk.cz</span>
+        </a>
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+          <a href="tel:+420731718359" class="inline-flex items-center gap-2 font-semibold hover:text-brand transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +420 731 718 359
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Kounicova%20273%2F17%2C%20Brno" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold hover:text-brand transition-colors" data-en="Get directions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Naplánovat trasu
+          </a>
+        </div>
+        <div class="mt-6 pt-5 border-t border-line">
+          <p class="text-[13px] font-semibold text-muted uppercase tracking-wide mb-2.5" data-en="Opening hours">Otevírací doba</p>
+          <dl class="space-y-1.5 text-[15px]">
+            <div class="flex justify-between"><dt data-en="Mon–Fri">Po–Pá</dt><dd class="font-semibold tabular-nums">7:00–19:00</dd></div>
+            <div class="flex justify-between"><dt data-en="Sat–Sun">So–Ne</dt><dd class="font-semibold tabular-nums">8:00–18:00</dd></div>
+            <div class="flex justify-between text-brand"><dt data-en="Public holidays">Svátky</dt><dd class="font-semibold" data-en="closed">zavřeno</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- PRAHA -->
+      <article data-reveal class="rounded-2xl border border-line bg-paper p-7 sm:p-8 shadow-soft">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-display font-extrabold text-[28px]">Praha</h3>
+          <span class="rounded-full border border-line bg-card px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-muted" data-en="Branch">Pobočka</span>
+        </div>
+        <p class="mt-1.5 text-[16px] text-ink/70" data-en="Nusle · Nuselská 78/26">Nusle · Nuselská 78/26</p>
+        <a href="mailto:nuselska@planotisk.cz?subject=Poptávka%20tisku%20-%20Praha" class="group mt-5 flex items-center gap-3 rounded-xl bg-brand/8 border border-brand/20 px-4 py-3.5 hover:bg-brand/12 transition-colors">
+          <span class="text-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+          <span class="font-semibold text-[17px] text-brand-700 group-hover:text-brand-600 break-words">nuselska@planotisk.cz</span>
+        </a>
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+          <a href="tel:+420774436607" class="inline-flex items-center gap-2 font-semibold hover:text-brand transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +420 774 436 607
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Nuselská%2078%2F26%2C%20Praha" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold hover:text-brand transition-colors" data-en="Get directions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Naplánovat trasu
+          </a>
+        </div>
+        <div class="mt-6 pt-5 border-t border-line">
+          <p class="text-[13px] font-semibold text-muted uppercase tracking-wide mb-2.5" data-en="Opening hours">Otevírací doba</p>
+          <dl class="space-y-1.5 text-[15px]">
+            <div class="flex justify-between"><dt data-en="Mon–Fri">Po–Pá</dt><dd class="font-semibold tabular-nums">7:00–19:00</dd></div>
+            <div class="flex justify-between"><dt data-en="Sat–Sun">So–Ne</dt><dd class="font-semibold tabular-nums">8:00–18:00</dd></div>
+            <div class="flex justify-between text-brand"><dt data-en="Public holidays">Svátky</dt><dd class="font-semibold" data-en="closed">zavřeno</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT / POPTÁVKA ============ -->
+<section id="kontakt" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28">
+  <div class="rounded-3xl bg-brand text-white overflow-hidden shadow-lift relative">
+    <div class="absolute inset-0 opacity-[.12] paper-dots" style="background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.4px);"></div>
+    <div class="relative p-8 sm:p-14">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="font-display font-extrabold tracking-tight text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.04]" data-en="E-mail us your file — we'll start right away">Pošlete soubor e-mailem — pustíme se do toho hned</h2>
+        <p class="mt-4 text-white/85 text-[17px] leading-relaxed" data-en="Attach the file, add a note about copies, format and finishing. We're online all day and can call you when it's ready.">
+          Přiložte soubor a do zprávy připište počet kusů, formát a způsob zpracování. Jsme online celý den a o hotovém vás můžeme telefonicky informovat.
+        </p>
+      </div>
+      <div class="mt-9 grid sm:grid-cols-2 gap-4 max-w-3xl" data-reveal>
+        <a href="mailto:kounicova@planotisk.cz?subject=Poptávka%20tisku%20-%20Brno" class="group rounded-2xl bg-white text-ink p-6 hover:-translate-y-0.5 transition-transform shadow-soft">
+          <p class="text-[12px] font-bold uppercase tracking-wide text-brand">Brno</p>
+          <p class="font-display font-extrabold text-[20px] mt-1 break-all">kounicova@planotisk.cz</p>
+          <p class="text-[14px] text-muted mt-1" data-en="Kounicova 273/17 · +420 731 718 359">Kounicova 273/17 · +420 731 718 359</p>
+        </a>
+        <a href="mailto:nuselska@planotisk.cz?subject=Poptávka%20tisku%20-%20Praha" class="group rounded-2xl bg-white text-ink p-6 hover:-translate-y-0.5 transition-transform shadow-soft">
+          <p class="text-[12px] font-bold uppercase tracking-wide text-brand">Praha</p>
+          <p class="font-display font-extrabold text-[20px] mt-1 break-all">nuselska@planotisk.cz</p>
+          <p class="text-[14px] text-muted mt-1" data-en="Nuselská 78/26 · +420 774 436 607">Nuselská 78/26 · +420 774 436 607</p>
+        </a>
+      </div>
+      <p class="mt-6 text-[14px] text-white/75" data-en="Accepted formats: PDF, PLT, PRN, DWG, DWF, TIFF, JPG, EPS and many more.">Přijímané formáty: PDF, PLT, PRN, DWG, DWF, TIFF, JPG, EPS a mnoho dalších.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-line bg-card">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <span class="grid place-items-center h-8 w-8 rounded-lg bg-brand text-white font-display font-extrabold leading-none">P</span>
+        <span class="font-display font-extrabold tracking-tight text-[17px]">Planotisk</span>
+      </div>
+      <p class="mt-3 text-[14px] text-muted leading-relaxed max-w-xs" data-en="Copy &amp; print centre. Large-format, technical drawings, binding and finishing — on the spot.">Kopírovací a tiskové centrum. Velkoformát, technické výkresy, vazba a kompletace — na počkání.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-[15px] mb-3" data-en="Brno">Brno</p>
+      <p class="text-[14px] text-muted leading-relaxed">Kounicova 273/17<br>Veveří, Brno<br><a class="hover:text-brand" href="mailto:kounicova@planotisk.cz">kounicova@planotisk.cz</a><br>+420 731 718 359</p>
+    </div>
+    <div>
+      <p class="font-semibold text-[15px] mb-3" data-en="Prague">Praha</p>
+      <p class="text-[14px] text-muted leading-relaxed">Nuselská 78/26<br>Nusle, Praha 4<br><a class="hover:text-brand" href="mailto:nuselska@planotisk.cz">nuselska@planotisk.cz</a><br>+420 774 436 607</p>
+    </div>
+    <div>
+      <p class="font-semibold text-[15px] mb-3" data-en="Company">Společnost</p>
+      <p class="text-[14px] text-muted leading-relaxed">Planotisk, spol. s r.o.<br>IČO: 29258201<br><span data-en="Hours: Mon–Fri 7–19, Sat–Sun 8–18">Otevřeno: Po–Pá 7–19, So–Ne 8–18</span></p>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-muted">
+      <p>© <span id="year"></span> Planotisk, spol. s r.o.</p>
+      <p data-en="Brno · Prague — printing while you wait">Brno · Praha — tisk na počkání</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SEO: JSON-LD ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Planotisk, spol. s r.o.",
+  "description": "Kopírovací a tiskové centrum — velkoformátový a maloformátový barevný i černobílý tisk, kopírování, skenování, vazba a planografické práce.",
+  "url": "https://www.planotisk.cz/",
+  "image": "https://www.planotisk.cz/og.jpg",
+  "priceRange": "$",
+  "vatID": "CZ29258201",
+  "department": [
+    {
+      "@type": "LocalBusiness",
+      "name": "Planotisk Brno (centrála)",
+      "telephone": "+420731718359",
+      "email": "kounicova@planotisk.cz",
+      "address": { "@type": "PostalAddress", "streetAddress": "Kounicova 273/17", "addressLocality": "Brno", "postalCode": "602 00", "addressRegion": "Veveří", "addressCountry": "CZ" },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "19:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "08:00", "closes": "18:00" }
+      ]
+    },
+    {
+      "@type": "LocalBusiness",
+      "name": "Planotisk Praha (Nusle)",
+      "telephone": "+420774436607",
+      "email": "nuselska@planotisk.cz",
+      "address": { "@type": "PostalAddress", "streetAddress": "Nuselská 78/26", "addressLocality": "Praha 4", "postalCode": "140 00", "addressRegion": "Nusle", "addressCountry": "CZ" },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "19:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "08:00", "closes": "18:00" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- CZ / EN toggle ----------
+  (function () {
+    const els = Array.from(document.querySelectorAll('[data-en]'));
+    els.forEach(el => el.dataset.cs = el.innerHTML);
+    function setLang(lang) {
+      const en = lang === 'en';
+      els.forEach(el => { el.innerHTML = en ? el.dataset.en : el.dataset.cs; });
+      document.documentElement.lang = en ? 'en' : 'cs';
+      document.querySelectorAll('[data-lang-btn]').forEach(b => {
+        const active = b.dataset.langBtn === lang;
+        b.classList.toggle('bg-brand', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-muted', !active);
+      });
+      try { localStorage.setItem('planotisk-lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.langBtn)));
+    let initial = 'cs';
+    try { initial = localStorage.getItem('planotisk-lang') || (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'cs'); } catch (e) {}
+    setLang(initial);
+  })();
+
+  // ---------- reveal on scroll ----------
+  // progressive stagger only — the reveal itself is pure CSS, so content shows even if this never runs
+  (function () {
+    document.querySelectorAll('[data-reveal]').forEach((el, i) => { el.style.animationDelay = ((i % 4) * 70) + 'ms'; });
+  })();
+</script>
+</body>
+</html>
